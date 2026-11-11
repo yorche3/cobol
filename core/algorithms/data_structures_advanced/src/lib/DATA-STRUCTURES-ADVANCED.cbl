@@ -1,14 +1,14 @@
 *> Contrato: parametros BY REFERENCE, orden de PROCEDURE DIVISION USING.
 *> Nodo/enlace: POINTER. Numerico (valor, etiqueta, resultado, contador):
-*> S9(9)/9(9) COMP-5. Bandera: PIC 9 (1 si, 0 no); solo IS-EMPTY.
+*> S9(9)/9(9) COMP-5, incluido el resultado de las preguntas.
 *> Ausencia de enlace: NULL.
 *>
-*> Resultados:
-*>   INSERT/ADD-VERTEX/ADD-EDGE/CONTAINS/HAS-EDGE: 0 exito, -1 fallo.
+*> Resultados, todos con el mismo codigo:
+*>   INSERT/ADD-VERTEX/ADD-EDGE/CONTAINS/HAS-EDGE/IS-EMPTY: 0 exito, -1 fallo.
+*>   En las preguntas, 0 = si e -1 = no; no hay un tercer valor ni una bandera
+*>   aparte, para que la misma pregunta siempre se compare igual.
 *>   ADD-EDGE falla solo por extremo ausente; bucle y arista repetida = 0.
 *>   INSERT/ADD-VERTEX fallan solo por OOM (ALLOCATE); no se simula.
-*>   IS-EMPTY: PIC 9, nunca falla (0 en CONTAINS/HAS-EDGE significa "si",
-*>   en IS-EMPTY significa "falso").
 *>   GET-NEIGHBORS: -1 vertice ausente, 0 aislado; copia enlazada nueva.
 *>
 *> Memoria: sin liberacion automatica. El llamador debe invocar
@@ -18,7 +18,6 @@
 *>
 *> Constructores de nodo devuelven POINTER; constructores de estructura
 *> reciben el registro del copybook; setters mutan sin devolver resultado.
-*> Los esqueletos solo devuelven ausencia, fallo o valores por defecto.
 
 IDENTIFICATION DIVISION.
 PROGRAM-ID. TREE-NODE-INIT.
@@ -239,12 +238,14 @@ PROGRAM-ID. BINARY-TREE-IS-EMPTY.
 DATA DIVISION.
 LINKAGE SECTION.
 COPY "DATA-STRUCTURES-ADVANCED-PARAMS".
-01 LN-FLAG             PIC 9.
+01 LN-FLAG             PIC S9(9) COMP-5.
 PROCEDURE DIVISION USING DSA-BINARY-TREE LN-FLAG.
+    *> Pregunta con el codigo del modulo: 0 si el arbol esta vacio (si),
+    *> -1 si tiene algun nodo (no).
     IF DSA-TREE-ROOT = NULL
-        MOVE 1 TO LN-FLAG
-    ELSE
         MOVE 0 TO LN-FLAG
+    ELSE
+        MOVE DSA-FAILURE-VALUE TO LN-FLAG
     END-IF
     GOBACK.
 END PROGRAM BINARY-TREE-IS-EMPTY.
@@ -520,14 +521,15 @@ PROGRAM-ID. GRAPH-IS-EMPTY.
 DATA DIVISION.
 LINKAGE SECTION.
 COPY "DATA-STRUCTURES-ADVANCED-PARAMS".
-01 LN-FLAG             PIC 9.
+01 LN-FLAG             PIC S9(9) COMP-5.
 PROCEDURE DIVISION USING DSA-GRAPH LN-FLAG.
     *> Sin vertices registrados el grafo esta vacio; el contador siempre
     *> acompana al registro, pero se lee el puntero porque es la fuente.
+    *> 0 = si (vacio), -1 = no, igual que CONTAINS y HAS-EDGE.
     IF DSA-GRAPH-VERTICES = NULL
-        MOVE 1 TO LN-FLAG
-    ELSE
         MOVE 0 TO LN-FLAG
+    ELSE
+        MOVE DSA-FAILURE-VALUE TO LN-FLAG
     END-IF
     GOBACK.
 END PROGRAM GRAPH-IS-EMPTY.
