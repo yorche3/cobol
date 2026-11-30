@@ -1,0 +1,28 @@
+*> Sequence pointers are NULL for absence, not for a present empty sequence.
+*> ES-VALUES is a view of ES-DATA; subscripts start at 1.
+01 ES-SEQUENCE BASED.
+   05 ES-LENGTH          PIC 9(9) COMP-5.
+   05 ES-DATA            USAGE POINTER.
+
+01 ES-VALUES BASED.
+   05 ES-VALUE           PIC S9(9)
+      OCCURS 0 TO UNBOUNDED DEPENDING ON ES-LENGTH.
+
+01 ES-RB-NODE BASED.
+   05 ES-RB-KEY          PIC S9(9).
+   05 ES-RB-COUNT        PIC 9(9) COMP-5.
+   05 ES-RB-COLOR        PIC X.
+      88 ES-RB-RED       VALUE "R".
+      88 ES-RB-BLACK     VALUE "B".
+   05 ES-RB-LEFT         USAGE POINTER.
+   05 ES-RB-RIGHT        USAGE POINTER.
+
+01 ES-RB-TREE BASED.
+   05 ES-RB-ROOT         USAGE POINTER.
+
+01 ES-RB-SNAPSHOT.
+   05 ES-SNAPSHOT-KEY    PIC S9(9).
+   05 ES-SNAPSHOT-COUNT  PIC 9(9) COMP-5.
+   05 ES-SNAPSHOT-COLOR  PIC X.
+   05 ES-SNAPSHOT-LEFT   USAGE POINTER.
+   05 ES-SNAPSHOT-RIGHT  USAGE POINTER.
