@@ -11,7 +11,7 @@ Usa `make` como build system y aserciones artesanales via `COPY` para pruebas un
 | Módulo | Descripción |
 |--------|-------------|
 | [`core/foundations/`](core/foundations/) | **Fase 0 — Fundamentos**: `helloworld`, `hellouser`, `calculator`, `numbers` |
-| [`core/algorithms/`](core/algorithms/) | **Fase 1 — Algoritmos Puros**: `naive_sort`, `data_structures_basics`, `data_structures_advanced` |
+| [`core/algorithms/`](core/algorithms/) | **Fase 1 — Algoritmos Puros**: `naive_sort`, `data_structures_basics`, `data_structures_advanced`, `efficient_sort` |
 
 ---
 
@@ -40,6 +40,10 @@ make clean && make test
 
 # Data Structures Advanced Tests
 cd core/algorithms/data_structures_advanced
+make clean && make test
+
+# Efficient Sort Tests
+cd core/algorithms/efficient_sort
 make clean && make test
 ```
 
